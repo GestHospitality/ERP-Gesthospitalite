@@ -91,6 +91,7 @@ docs/       Documentation du projet
 
 ## Conventions
 
-- Règles de code, nommage et format d'erreur de l'API : voir `docs/conventions.md` (à venir).
+- Règles de code, nommage, base de données, tests et Git : [docs/conventions.md](docs/conventions.md).
+- Contrat d'API (format des réponses, format d'erreur commun, points d'entrée) : [docs/api/README.md](docs/api/README.md).
 - Branches : `feature/<module>-<n>-<sujet>` créée depuis `develop` (ex. `feature/m1-12-prise-commande`).
 - Toute modification passe par une Pull Request vers `develop`.
