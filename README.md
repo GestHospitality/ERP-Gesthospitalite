@@ -95,3 +95,6 @@ docs/       Documentation du projet
 - Contrat d'API (format des réponses, format d'erreur commun, points d'entrée) : [docs/api/README.md](docs/api/README.md).
 - Branches : `feature/<module>-<n>-<sujet>` créée depuis `develop` (ex. `feature/m1-12-prise-commande`).
 - Toute modification passe par une Pull Request vers `develop`.
+
+
+
