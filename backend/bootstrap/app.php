@@ -1,7 +1,10 @@
 <?php
 
 use App\Exceptions\BusinessRuleException;
+use App\Http\Middleware\ExigerRole;
+use App\Http\Middleware\JsonUnicode;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -17,11 +20,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->api(append: [JsonUnicode::class]);
+        $middleware->alias(['role' => ExigerRole::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Format d'erreur commun à toute l'API : {"code", "message", "details"}
-        $exceptions->render(function (\Throwable $e, Request $request) {
+        $exceptions->render(function (Throwable $e, Request $request) {
             if (! $request->is('api/*')) {
                 return null;
             }
@@ -30,6 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 $e instanceof BusinessRuleException => [$e->status, $e->ruleCode, $e->getMessage(), $e->details],
                 $e instanceof ValidationException => [422, 'VALIDATION_ERROR', 'Données invalides.', $e->errors()],
                 $e instanceof AuthenticationException => [401, 'UNAUTHENTICATED', 'Authentification requise.', []],
+                $e instanceof QueryException && $e->getCode() === '23000' => [422, 'INTEGRITY', 'Impossible : cet élément est utilisé ailleurs.', []],
                 $e instanceof HttpExceptionInterface => match ($e->getStatusCode()) {
                     403 => [403, 'FORBIDDEN', 'Droit insuffisant.', []],
                     404 => [404, 'NOT_FOUND', 'Ressource introuvable.', []],
