@@ -38,15 +38,15 @@ function Assert-Command([string]$name, [string]$hint) {
 try {
     # 1. Prerequis
     Write-Step '1/6 Verification des prerequis'
-    Assert-Command 'php' 'Installez Laravel Herd (PHP 8.2 minimum).'
+    Assert-Command 'php' 'Installez Laravel Herd (PHP 8.4 minimum, 8.6 conseille).'
     Assert-Command 'composer' 'Installez Laravel Herd (fournit composer).'
-    Assert-Command 'npm' 'Installez Node.js 22 LTS ou plus recent.'
+    Assert-Command 'npm' 'Installez Node.js 26 LTS (22 minimum).'
     if ($CreateDb) {
-        Assert-Command 'mysql' 'Ajoutez le dossier bin de MySQL Server 8.x au PATH.'
+        Assert-Command 'mysql' 'Ajoutez le dossier bin de MySQL Server 9.7 au PATH.'
     }
-    & php -r 'exit(version_compare(PHP_VERSION, ''8.2.0'', ''>='') ? 0 : 1);'
+    & php -r 'exit(version_compare(PHP_VERSION, ''8.4.1'', ''>='') ? 0 : 1);'
     if ($LASTEXITCODE -ne 0) {
-        throw 'PHP 8.2 ou plus recent est requis.'
+        throw 'PHP 8.4.1 ou plus recent est requis (8.6 conseille).'
     }
     Write-Host ('PHP ' + (& php -r 'echo PHP_VERSION;'))
 
@@ -83,7 +83,7 @@ try {
         ) -join "`n"
         $sql | & mysql -u root -p -h 127.0.0.1
         if ($LASTEXITCODE -ne 0) {
-            throw 'Creation des bases MySQL echouee (service MySQL80 demarre ? mot de passe root ?).'
+            throw 'Creation des bases MySQL echouee (service MySQL demarre ? mot de passe root ?).'
         }
         Write-Host 'Bases ghr_dev et ghr_test pretes.'
     } else {
@@ -137,7 +137,7 @@ try {
     Write-Host ''
     Write-Host 'Pour demarrer (2 terminaux) :'
     Write-Host '  Terminal 1 : cd backend  ; php artisan serve --no-reload   -> http://127.0.0.1:8000/api/health'
-    Write-Host '  Terminal 2 : cd frontend ; npm run dev                    -> http://localhost:5173'
+    Write-Host '  Terminal 2 : cd frontend ; npm.cmd run dev                -> http://localhost:5173'
     exit 0
 } catch {
     Write-Host ''
