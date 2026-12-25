@@ -1,0 +1,15 @@
+# Integrateur (gouvernance et scripts)
+/.github/ @medjad09
+/scripts/ @medjad09
+
+# Expert Base de donnees, Qualite et Securite
+/backend/database/ @khawlak1
+/backend/app/Http/Middleware/ @khawlak1
+/backend/tests/ @khawlak1
+
+# Expert technique (Backend et Frontend)
+/backend/ @barigouali
+/frontend/ @barigouali
+
+# Chef de projet (Documentation et suivi)
+/docs/ @4dvmvb
